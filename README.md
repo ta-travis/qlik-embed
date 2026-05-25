@@ -7,25 +7,25 @@ The page is hosted on GitHub Pages and deployed automatically on every push to `
 ## Live URL
 
 ```
-https://thetrav.github.io/qlik-embed/
+https://ta-travis.github.io/qlik-embed/
 ```
 
 ## Query Parameters
 
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `host` | Yes | Full Qlik Cloud tenant URL, e.g. `https://tenant.us.qlikcloud.com` |
-| `clientId` | Yes | OAuth client ID registered in your Qlik Cloud tenant |
-| `appId` | Yes | ID of the Qlik application containing the visualization |
-| `objectId` | Yes | ID of the visualization object within the app |
-| `redirectUri` | No | OAuth redirect URI — defaults to this page's own URL |
-| `ui` | No | Embed UI type — defaults to `analytics/chart` |
+| Parameter     | Required | Description                                                        |
+| ------------- | -------- | ------------------------------------------------------------------ |
+| `host`        | Yes      | Full Qlik Cloud tenant URL, e.g. `https://tenant.us.qlikcloud.com` |
+| `clientId`    | Yes      | OAuth client ID registered in your Qlik Cloud tenant               |
+| `appId`       | Yes      | ID of the Qlik application containing the visualization            |
+| `objectId`    | Yes      | ID of the visualization object within the app                      |
+| `redirectUri` | No       | OAuth redirect URI — defaults to this page's own URL               |
+| `ui`          | No       | Embed UI type — defaults to `analytics/chart`                      |
 
 ## iframe Usage
 
 ```html
 <iframe
-  src="https://thetrav.github.io/qlik-embed/?host=https://tenant.us.qlikcloud.com&clientId=YOUR_CLIENT_ID&appId=YOUR_APP_ID&objectId=YOUR_OBJECT_ID"
+  src="https://ta-travis.github.io/qlik-embed/?host=https://tenant.us.qlikcloud.com&clientId=YOUR_CLIENT_ID&appId=YOUR_APP_ID&objectId=YOUR_OBJECT_ID"
   sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
   allow="storage-access"
   style="width: 100%; height: 400px; border: none;"
@@ -34,11 +34,11 @@ https://thetrav.github.io/qlik-embed/
 
 ### Required `sandbox` Attributes
 
-| Attribute | Why it's needed |
-|-----------|-----------------|
-| `allow-scripts` | Runs the Qlik embed web component JavaScript |
-| `allow-same-origin` | Required for `sessionStorage` to persist the OAuth access token across navigations within the frame |
-| `allow-popups` | The Qlik OAuth flow opens a popup window to complete authentication |
+| Attribute                        | Why it's needed                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `allow-scripts`                  | Runs the Qlik embed web component JavaScript                                                           |
+| `allow-same-origin`              | Required for `sessionStorage` to persist the OAuth access token across navigations within the frame    |
+| `allow-popups`                   | The Qlik OAuth flow opens a popup window to complete authentication                                    |
 | `allow-popups-to-escape-sandbox` | The OAuth popup itself must not be sandboxed, so it can redirect back after login and write to storage |
 
 ### `allow="storage-access"`
@@ -51,7 +51,7 @@ Using `allow-same-origin` together with `allow-scripts` means the iframe content
 
 ## Qlik Cloud Setup
 
-For the OAuth flow to succeed, the `redirectUri` (default: `https://thetrav.github.io/qlik-embed/`) must be added to the **allowed redirect URIs** list of the OAuth client in your Qlik Cloud tenant management console.
+For the OAuth flow to succeed, the `redirectUri` (default: `https://ta-travis.github.io/qlik-embed/`) must be added to the **allowed redirect URIs** list of the OAuth client in your Qlik Cloud tenant management console.
 
 ## Deployment
 

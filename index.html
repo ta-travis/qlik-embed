@@ -25,20 +25,40 @@
 
     <script>
       (function () {
-        const params = new URLSearchParams(window.location.search);
+        const STORAGE_KEY = "qlik-embed-params";
+        const PARAM_KEYS = ["host", "clientId", "appId", "objectId", "redirectUri", "ui"];
 
-        const host       = params.get("host");
-        const clientId   = params.get("clientId");
-        const appId      = params.get("appId");
-        const objectId   = params.get("objectId");
-        const redirectUri = params.get("redirectUri") || window.location.href.split("?")[0];
-        const ui         = params.get("ui") || "analytics/chart";
+        const urlParams = new URLSearchParams(window.location.search);
 
-        const missing = ["host", "clientId", "appId", "objectId"].filter(k => !params.get(k));
+        function getConfig() {
+          const fromUrl = {};
+          PARAM_KEYS.forEach(k => { if (urlParams.get(k)) fromUrl[k] = urlParams.get(k); });
+
+          if (Object.keys(fromUrl).length > 0) {
+            // Merge over any previously stored values and persist
+            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+            const merged = Object.assign({}, stored, fromUrl);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            return merged;
+          }
+
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        }
+
+        const config = getConfig();
+
+        const host       = config.host;
+        const clientId   = config.clientId;
+        const appId      = config.appId;
+        const objectId   = config.objectId;
+        const redirectUri = config.redirectUri || window.location.href.split("?")[0];
+        const ui         = config.ui || "analytics/chart";
+
+        const missing = ["host", "clientId", "appId", "objectId"].filter(k => !config[k]);
         if (missing.length) {
           const el = document.getElementById("error");
           el.style.display = "block";
-          el.textContent = "Missing required query parameters: " + missing.join(", ");
+          el.textContent = "Missing required parameters (supply via query string): " + missing.join(", ");
           return;
         }
 

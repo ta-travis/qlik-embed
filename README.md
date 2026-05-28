@@ -1,6 +1,6 @@
 # qlik-embed
 
-A single-page host for Qlik Cloud visualizations, designed to be embedded in another application via an `<iframe>`. All configuration is supplied through URL query parameters, so no code changes are needed to display different charts — only the iframe `src` needs to change.
+A single-page host for Qlik Cloud visualizations, designed to be embedded in another application via an `<iframe>`. Configuration is supplied through URL query parameters. Parameters are persisted to `localStorage` so they survive the OAuth redirect loop — after the first load with a full query string, subsequent loads (including the post-auth return) will recover the config automatically.
 
 The page is hosted on GitHub Pages and deployed automatically on every push to `main`.
 
@@ -37,7 +37,7 @@ https://ta-travis.github.io/qlik-embed/
 | Attribute                        | Why it's needed                                                                                        |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `allow-scripts`                  | Runs the Qlik embed web component JavaScript                                                           |
-| `allow-same-origin`              | Required for `sessionStorage` to persist the OAuth access token across navigations within the frame    |
+| `allow-same-origin`              | Required for `localStorage` (config persistence across OAuth redirect) and for Qlik's OAuth token storage |
 | `allow-popups`                   | The Qlik OAuth flow opens a popup window to complete authentication                                    |
 | `allow-popups-to-escape-sandbox` | The OAuth popup itself must not be sandboxed, so it can redirect back after login and write to storage |
 
